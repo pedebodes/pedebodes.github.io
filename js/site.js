@@ -177,7 +177,7 @@
   const EXPERIENCE_START = 2005;
   const experienceYears = Math.max(0, new Date().getFullYear() - EXPERIENCE_START);
   Array.from(doc.querySelectorAll("[data-exp-years]")).forEach(function (el) {
-    el.textContent = String(experienceYears);
+    el.textContent = String(experienceYears) + (el.dataset.expSuffix || "");
   });
 
   /* ---------- quick WhatsApp ---------- */
