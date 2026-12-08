@@ -1,163 +1,608 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Utilizadas para dia a dia</title>
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"
-        integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
-<script src="https://code.jquery.com/jquery-3.4.1.slim.min.js"
-    integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n"
-    crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"
-    integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo"
-    crossorigin="anonymous"></script>
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"
-    integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6"
-    crossorigin="anonymous"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gilberto Oliveira — Desenvolvedor Full Stack</title>
+  <meta name="description" content="Portfólio de Gilberto Oliveira: desenvolvedor full stack com experiência em backend, frontend, banco de dados, cloud e ciência de dados." />
+  <meta name="author" content="Gilberto Oliveira" />
+  <meta name="theme-color" content="#0b1322" />
+  <script>document.documentElement.classList.add("js");</script>
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Gilberto Oliveira — Desenvolvedor Full Stack" />
+  <meta property="og:description" content="Backend, frontend, dados e cloud. Conheça a trajetória, os projetos e o portfólio de Gilberto Oliveira." />
+  <meta property="og:url" content="https://pedebodes.github.io/" />
+  <meta property="og:image" content="https://pedebodes.github.io/img/site/profile-800.jpg" />
+
+  <link rel="icon" href="img/ico.png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="img/site/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.15.1/devicon.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/site.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Gilberto Oliveira",
+    "jobTitle": "Desenvolvedor Full Stack",
+    "url": "https://pedebodes.github.io/",
+    "image": "https://pedebodes.github.io/img/site/profile-800.jpg",
+    "sameAs": [
+      "https://www.linkedin.com/in/gilberto-oliveira-97112119/",
+      "https://github.com/pedebodes",
+      "https://www.facebook.com/profile.php?id=100022175740440"
+    ]
+  }
+  </script>
 </head>
 <body>
-    <!-- <div align="center" style="margin-top: 50px;"> -->
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#sobre">Pular para o conteúdo</a>
 
-       
-
-    </div>
-
-
-<script>
-function zapzap(){
-
-    var telefone = $("#tel").val()
-    var url = 'https://web.whatsapp.com/send?phone=55'+telefone
-    console.log('aqui'+telefone+url)
-
-    
-    window.open(
-        url,
-        '_blank' // <- This is what makes it open in a new window.
-    );
-}
-
-
-
-function onlynumber(evt) {
-   var theEvent = evt || window.event;
-   var key = theEvent.keyCode || theEvent.which;
-   key = String.fromCharCode( key );
-   //var regex = /^[0-9.,]+$/;
-   var regex = /^[0-9.]+$/;
-   if( !regex.test(key) ) {
-      theEvent.returnValue = false;
-      if(theEvent.preventDefault) theEvent.preventDefault();
-   }
-}
-</script>
-
-<div class="jumbotron jumbotron-fluid">
-    <h1 class="display-4" align="center">Em Construção</h1>
-    
-</div>
-<div class="container">
-    <div class="row">
-        <div class="col-md-3 col-6">
-            <!-- Card 1 -->
-            <div class="card">
-                <img src="https://static.facebook.com/images/whatsapp/www/whatsapp-promo.png" alt="" width="200" height="200">
-                Telefone: <input type="text" id="tel" onkeypress="return onlynumber();" placeholder="ddd+telefone sem separador">
-                <button type="button" class="btn btn-success" onclick="zapzap()">Enviar ZAP</button>
-            </div>
-        </div>
-
-        <div class="col-md-3 col-6">
-            <!-- Card 2 -->
-            <div class="card">
-                <a href="https://controlcar.onrender.com">
-                    <img src="img/controlcar/controlcar.png" alt="" width="200" height="200">
-                </a>
-                <h1>Controlcar</h1>
-            </div>
-        </div>
-
-        <div class="col-md-3 col-6">
-            <!-- Card 3 -->
-            <div class="card">
-                <a href="query_python//index.html">
-                    <img src="img/profile.jpg" alt="" width="200" height="200">
-                </a>
-                <h1>Query Python to JS</h1>
-            </div>
-        </div>
-
-        <div class="col-md-3 col-6">
-            <!-- Card 3 -->
-            <div class="card">
-                <a href="elm/index.html">
-                    <img src="img/profile.jpg" alt="" width="200" height="200">
-                </a>
-                <h1>Query ELM</h1>
-            </div>
-        </div>
-
-        <div class="col-md-3 col-6">
-            <!-- Card 4 -->
-            <div class="card">
-                <a href="cftv/index.html">
-                    <img src="img/profile.jpg" alt="" width="200" height="200">
-                </a>
-                <h1>RSTP DVR</h1>
-            </div>
-        </div>
-        <div class="col-md-3 col-6">
-            <!-- Card 4 -->
-            <div class="card">
-                <a href="mecanica/raven/index.html">
-                    <img src="img/profile.jpg" alt="" width="200" height="200">
-                </a>
-                <h1>Raven 2</h1>
-            </div>
-        </div>
-        <div class="col-md-3 col-6">
-            <!-- Card 4 -->
-            <div class="card">
-            <a href="mecanica/raven2/index.html">
-                <img src="img/profile.jpg" alt="" width="200" height="200">
-            </a>
-            <h1>Lista Injeção</h1>
-            </div>
-        </div>
-       
-        <!-- <div class="col-md-3 col-6"> -->
-            <!-- Card 4 -->
-            <!-- <div class="card"> -->
-                <!-- Conteúdo do Card 4 -->
-            <!-- </div> -->
-        <!-- </div> -->
-
-        <!-- Você pode adicionar mais cards aqui, eles se ajustarão automaticamente com base no tamanho da tela -->
-    </div>
-</div>
-
-<footer>
-
-<!-- <div style="margin-left: 90%; margin-top: 3%;">
-    <div class="btn-group">
-        <button type="button" class="btn btn-secondary">!</button>
-        <button type="button" class="btn btn-secondary dropdown-toggle dropdown-toggle-split" data-toggle="dropdown"
-        aria-haspopup="true" aria-expanded="false">
-        <span class="sr-only">Toggle Dropdown</span>
+  <header class="mobile-bar">
+    <a class="mobile-brand" href="#sobre" aria-label="Gilberto Oliveira — início">GO<span>.</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebar">
+      <span></span><span></span><span></span>
     </button>
-    <div class="dropdown-menu">
-        <a class="dropdown-item" href="elm/index.html">Query ELM</a>
-        <a class="dropdown-item" href="cftv/index.html">RSTP DVR</a>
-        <a class="dropdown-item" href="mecanica/raven/index.html">Mecanica Injecao Eletronica</a>
-        <a class="dropdown-item" href="mecanica/raven2/index.html">Mecanica Injecao NOVO</a>
-        
+  </header>
+
+  <div class="scrim" id="scrim" hidden></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="Navegação principal">
+    <div class="sidebar-top">
+      <a class="avatar" href="#sobre" aria-label="Ir para o início">
+        <img src="img/site/avatar-400.jpg" alt="Gilberto Oliveira" width="400" height="400" />
+      </a>
+      <p class="sidebar-name">Gilberto<br /><span>Oliveira</span></p>
+      <p class="sidebar-role">Desenvolvedor Full Stack</p>
     </div>
 
-    </div> -->
-</footer>
+    <nav class="side-nav" aria-label="Seções do site">
+      <a class="nav-link" href="#sobre" data-section="sobre"><i class="fa-solid fa-user" aria-hidden="true"></i><span>Sobre</span></a>
+      <a class="nav-link" href="#experiencia" data-section="experiencia"><i class="fa-solid fa-briefcase" aria-hidden="true"></i><span>Experiências</span></a>
+      <a class="nav-link" href="#formacao" data-section="formacao"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span>Formação</span></a>
+      <a class="nav-link" href="#habilidades" data-section="habilidades"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>Habilidades</span></a>
+      <a class="nav-link" href="#portfolio" data-section="portfolio"><i class="fa-solid fa-images" aria-hidden="true"></i><span>Portfólio</span></a>
+      <a class="nav-link" href="#projetos" data-section="projetos"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i><span>Projetos</span></a>
+      <a class="nav-link" href="#ferramentas" data-section="ferramentas"><i class="fa-solid fa-toolbox" aria-hidden="true"></i><span>Ferramentas</span></a>
+      <a class="nav-link" href="#certificacoes" data-section="certificacoes"><i class="fa-solid fa-award" aria-hidden="true"></i><span>Certificações</span></a>
+      <a class="nav-link" href="#contato" data-section="contato"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i><span>Contato</span></a>
+    </nav>
 
-</div>
+    <div class="sidebar-bottom">
+      <div class="socials">
+        <a href="https://www.linkedin.com/in/gilberto-oliveira-97112119/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+        <a href="https://github.com/pedebodes" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+        <a href="https://www.facebook.com/profile.php?id=100022175740440" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+      </div>
+      <p class="sidebar-note">Minas Gerais · Brasil</p>
+    </div>
+  </aside>
+
+  <main class="content">
+    <!-- SOBRE -->
+    <section class="section hero" id="sobre">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> Em busca de novos desafios</p>
+          <h1>Olá, eu sou<br /><span class="accent">Gilberto Oliveira</span>.</h1>
+          <p class="type-line">
+            <span class="sr-only">Analista de Sistemas, Desenvolvedor Full Stack, Especialista em Dados e Consultor de TI</span>
+            <span id="typewriter" aria-hidden="true">Analista de Sistemas</span><span class="caret" aria-hidden="true"></span>
+          </p>
+          <p class="lead">
+            Profissional com mais de 8 anos de experiência em desenvolvimento de software, arquitetura, cloud computing e bancos de dados relacionais e NoSQL. Formado em Análise e Desenvolvimento de Sistemas e com pós-graduação em Ciência de Dados e Big Data, transformo requisitos em soluções robustas — do backend ao frontend.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#portfolio"><i class="fa-solid fa-images" aria-hidden="true"></i> Ver portfólio</a>
+            <a class="btn btn-outline" href="#contato"><i class="fa-regular fa-comments" aria-hidden="true"></i> Entrar em contato</a>
+          </div>
+          <ul class="hero-stats">
+            <li><strong>8+</strong><span>anos de experiência</span></li>
+            <li><strong>Full Stack</strong><span>backend &amp; frontend</span></li>
+            <li><strong>Dados</strong><span>ciência, BI &amp; NoSQL</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="portrait-frame">
+            <img src="img/site/portrait-900.jpg" alt="" width="900" height="900" />
+          </div>
+          <span class="float-badge badge-1"><i class="devicon-python-plain"></i> Python</span>
+          <span class="float-badge badge-2"><i class="devicon-php-plain"></i> PHP</span>
+          <span class="float-badge badge-3"><i class="devicon-amazonwebservices-original"></i> Cloud</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIÊNCIAS -->
+    <section class="section" id="experiencia">
+      <header class="section-head reveal">
+        <p class="eyebrow">Trajetória</p>
+        <h2>Experiências</h2>
+        <p>Desenvolvimento, infraestrutura e dados em diferentes segmentos — do suporte técnico à liderança técnica de projetos.</p>
+      </header>
+
+      <ol class="timeline">
+        <li class="timeline-item reveal">
+          <div class="timeline-logo"><img src="img/jobs/akmos.jpg" alt="Logo da Akmos Life" loading="lazy" /></div>
+          <div class="timeline-body">
+            <span class="period">06/2016 — Atual</span>
+            <h3>Analista Programador Pleno</h3>
+            <p class="company">Akmos Life</p>
+            <p>Desenvolvimento de sistemas web em PHP com Zend Framework e Laravel, jQuery e Bootstrap. Bancos MySQL, Aurora (AWS) e MongoDB, web services SOAP e REST para gateway de pagamentos e automações em Python para processamento paralelo de grande porte. Atuação em e-commerce, gestão de franquias, controle de produção fabril e eventos corporativos.</p>
+          </div>
+        </li>
+
+        <li class="timeline-item reveal">
+          <div class="timeline-logo"><img src="img/jobs/lyon-engenharia.png" alt="Logo da Lyon Engenharia" loading="lazy" /></div>
+          <div class="timeline-body">
+            <span class="period">10/2013 — 06/2016</span>
+            <h3>Analista de Informática Pleno</h3>
+            <p class="company">Lyon Engenharia</p>
+            <p>Sistemas web em PHP, ASP, HTML5, jQuery e Ajax com MySQL e SQL Server. Desenvolvimento de controles de acesso, mobilização de funcionários, fichas de EPI, periódicos, entregas de RH, gestão de obras, intranet/extranet e assinaturas automáticas. Suporte a ERP Sênior, Sapiens e relógios de ponto.</p>
+          </div>
+        </li>
+
+        <li class="timeline-item reveal">
+          <div class="timeline-logo timeline-monogram" aria-hidden="true">CC</div>
+          <div class="timeline-body">
+            <span class="period">05/2013 — 10/2013</span>
+            <h3>Estágio em TI</h3>
+            <p class="company">Comercial Cometa Indústria e Comércio</p>
+            <p>Suporte a usuários no ERP RM (TOTVS), administração de infraestrutura, rotinas de backup, firewall e proxy. Manipulação de dados e geração de relatórios em SQL Server com Reporting Services.</p>
+          </div>
+        </li>
+
+        <li class="timeline-item reveal">
+          <div class="timeline-logo"><img src="img/jobs/hermespardini.png" alt="Logo do Hermes Pardini" loading="lazy" /></div>
+          <div class="timeline-body">
+            <span class="period">08/2011 — 03/2013</span>
+            <h3>Técnico em Microinformática</h3>
+            <p class="company">Hermes Pardini</p>
+            <p>Suporte a sistemas corporativos e aplicações federais (Receita, CAT, DPF, IRRF PJ), ERP TOTVS e Quantum, Windows e Linux. Administração de e-mail e domínios, suporte a sistemas automatizados de exames clínicos e configuração de equipamentos seriais.</p>
+          </div>
+        </li>
+
+        <li class="timeline-item reveal">
+          <div class="timeline-logo"><img src="img/jobs/orgafarma.png" alt="Logo da Orgafarma" loading="lazy" /></div>
+          <div class="timeline-body">
+            <span class="period">11/2010 — 07/2011</span>
+            <h3>Técnico de Informática · Administrador de Infra</h3>
+            <p class="company">Orgafarma — Organização Farmacêutica</p>
+            <p>Administração de Active Directory, DNS, proxy Squid, e-mail e mensageria. Suporte ao ERP Delage com NF-e, EDI e pedido eletrônico, relatórios, procedures e views em SQL Server, rotinas de backup, hardware e PABX, com aplicação de ITIL.</p>
+          </div>
+        </li>
+
+        <li class="timeline-item reveal">
+          <div class="timeline-logo"><img src="img/jobs/gtcon.png" alt="Logo da Gtcon" loading="lazy" /></div>
+          <div class="timeline-body">
+            <span class="period">04/2008 — 12/2009</span>
+            <h3>Operador de CPD</h3>
+            <p class="company">Gtcon — Grupo Técnico de Consultores (IBM do Brasil)</p>
+            <p>Monitoração de servidores Mainframe, OS/2, Windows Server 2003 e AIX. Acompanhamento de rotinas de backup, MQSeries, IMS, CA Unicenter (TNG), Connect Direct e SAP R/3, transmissões de folha de pagamento e suporte a impressão sob demanda.</p>
+          </div>
+        </li>
+
+        <li class="timeline-item reveal">
+          <div class="timeline-logo"><img src="img/jobs/materdei.png" alt="Logo do Hospital Mater Dei" loading="lazy" /></div>
+          <div class="timeline-body">
+            <span class="period">10/2007 — 07/2008</span>
+            <h3>Técnico de Informática</h3>
+            <p class="company">Hospital Mater Dei</p>
+            <p>Suporte a rede de computadores e desenvolvimento em PL/SQL. Elaboração de relatórios com Reporting Services (SQL Server 2005) e suporte aos sistemas hospitalares MV e Digital Clinic.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- FORMAÇÃO -->
+    <section class="section" id="formacao">
+      <header class="section-head reveal">
+        <p class="eyebrow">Base acadêmica</p>
+        <h2>Formação</h2>
+        <p>Formação sólida em desenvolvimento de sistemas, complementada pela especialização em dados.</p>
+      </header>
+
+      <div class="edu-grid">
+        <article class="edu-card reveal">
+          <div class="edu-logo"><img src="img/jobs/puc.png" alt="Logo da PUC Minas" loading="lazy" /></div>
+          <span class="period">2017 — 2018</span>
+          <h3>Pós-graduação em Ciência de Dados e Big Data</h3>
+          <p>PUC Minas — Contagem</p>
+        </article>
+
+        <article class="edu-card reveal">
+          <div class="edu-logo"><img src="img/jobs/una.png" alt="Logo da Una" loading="lazy" /></div>
+          <span class="period">2011 — 2014</span>
+          <h3>Análise e Desenvolvimento de Sistemas</h3>
+          <p>Una — Barreiro · Concluído</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- HABILIDADES -->
+    <section class="section" id="habilidades">
+      <header class="section-head reveal">
+        <p class="eyebrow">Stack</p>
+        <h2>Habilidades</h2>
+        <p>Tecnologias que uso no dia a dia para construir produtos de ponta a ponta.</p>
+      </header>
+
+      <div class="skills-grid">
+        <article class="skill-group reveal">
+          <h3><i class="fa-solid fa-server" aria-hidden="true"></i> Backend</h3>
+          <ul>
+            <li><i class="devicon-python-plain colored" aria-hidden="true"></i> Python</li>
+            <li><i class="devicon-django-plain colored" aria-hidden="true"></i> Django</li>
+            <li><i class="devicon-flask-original colored" aria-hidden="true"></i> Flask</li>
+            <li><i class="devicon-php-plain colored" aria-hidden="true"></i> PHP</li>
+            <li><i class="devicon-laravel-plain colored" aria-hidden="true"></i> Laravel</li>
+            <li><i class="devicon-zend-plain colored" aria-hidden="true"></i> Zend</li>
+          </ul>
+        </article>
+
+        <article class="skill-group reveal">
+          <h3><i class="fa-solid fa-display" aria-hidden="true"></i> Frontend</h3>
+          <ul>
+            <li><i class="devicon-html5-plain colored" aria-hidden="true"></i> HTML5</li>
+            <li><i class="devicon-css3-plain colored" aria-hidden="true"></i> CSS3</li>
+            <li><i class="devicon-javascript-plain colored" aria-hidden="true"></i> JavaScript</li>
+            <li><i class="devicon-jquery-plain colored" aria-hidden="true"></i> jQuery</li>
+            <li><i class="devicon-bootstrap-plain colored" aria-hidden="true"></i> Bootstrap</li>
+            <li><i class="devicon-angularjs-plain colored" aria-hidden="true"></i> Angular</li>
+          </ul>
+        </article>
+
+        <article class="skill-group reveal">
+          <h3><i class="fa-solid fa-database" aria-hidden="true"></i> Dados</h3>
+          <ul>
+            <li><i class="devicon-mysql-plain colored" aria-hidden="true"></i> MySQL</li>
+            <li><i class="devicon-postgresql-plain colored" aria-hidden="true"></i> PostgreSQL</li>
+            <li><i class="devicon-oracle-original colored" aria-hidden="true"></i> Oracle</li>
+            <li><i class="devicon-microsoftsqlserver-plain colored" aria-hidden="true"></i> SQL Server</li>
+            <li><i class="devicon-mongodb-plain colored" aria-hidden="true"></i> MongoDB</li>
+            <li><i class="devicon-redis-plain colored" aria-hidden="true"></i> Redis</li>
+          </ul>
+        </article>
+
+        <article class="skill-group reveal">
+          <h3><i class="fa-solid fa-cloud" aria-hidden="true"></i> Cloud &amp; DevOps</h3>
+          <ul>
+            <li><i class="devicon-amazonwebservices-original colored" aria-hidden="true"></i> AWS</li>
+            <li><i class="devicon-docker-plain colored" aria-hidden="true"></i> Docker</li>
+            <li><i class="devicon-heroku-original colored" aria-hidden="true"></i> Heroku</li>
+            <li><i class="devicon-git-plain colored" aria-hidden="true"></i> Git</li>
+            <li><i class="devicon-linux-plain colored" aria-hidden="true"></i> Linux</li>
+            <li><i class="devicon-github-original colored" aria-hidden="true"></i> GitHub</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="workflow reveal">
+        <h3>Workflow &amp; práticas</h3>
+        <ul class="chips">
+          <li>Design responsivo</li>
+          <li>AJAX</li>
+          <li>MVC</li>
+          <li>Singleton</li>
+          <li>UML</li>
+          <li>DDL</li>
+          <li>ITIL</li>
+          <li>Scrum</li>
+          <li>XP</li>
+          <li>MPS-BR</li>
+          <li>CMMI</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PORTFÓLIO -->
+    <section class="section" id="portfolio">
+      <header class="section-head reveal">
+        <p class="eyebrow">Trabalhos selecionados</p>
+        <h2>Portfólio</h2>
+        <p>Uma amostra de sistemas que desenvolvi. Clique em um card para ver os detalhes e as telas.</p>
+      </header>
+
+      <div class="portfolio-grid">
+        <button class="portfolio-card reveal" type="button" data-project="ged">
+          <span class="portfolio-media"><img src="img/site/ged-cover.webp" alt="Tela de login do sistema GED" width="900" height="675" loading="lazy" /></span>
+          <span class="portfolio-info">
+            <span><strong>GED</strong><small>Gestor Eletrônico de Documentos · 2014</small></span>
+            <span class="card-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          </span>
+        </button>
+
+        <button class="portfolio-card reveal" type="button" data-project="chatbot">
+          <span class="portfolio-media"><img src="img/site/chatbot-cover.webp" alt="Interface do chatbot de atendimento" width="900" height="675" loading="lazy" /></span>
+          <span class="portfolio-info">
+            <span><strong>ChatBot</strong><small>Atendimento com IA · 2016</small></span>
+            <span class="card-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          </span>
+        </button>
+
+        <button class="portfolio-card reveal" type="button" data-project="bomdeservico">
+          <span class="portfolio-media"><img src="img/site/bomdeservico-cover.webp" alt="Tela do sistema Bom de Serviço" width="900" height="675" loading="lazy" /></span>
+          <span class="portfolio-info">
+            <span><strong>Bom de Serviço</strong><small>Marketplace de serviços · 2015</small></span>
+            <span class="card-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          </span>
+        </button>
+
+        <button class="portfolio-card reveal" type="button" data-project="foodfinder">
+          <span class="portfolio-media"><img src="img/site/foodfinder-cover.webp" alt="Tela do aplicativo Food Finder" width="900" height="675" loading="lazy" /></span>
+          <span class="portfolio-info">
+            <span><strong>Food Finder</strong><small>Busca e reserva de mesas · 2014</small></span>
+            <span class="card-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          </span>
+        </button>
+
+        <button class="portfolio-card reveal" type="button" data-project="ecommerce">
+          <span class="portfolio-media"><img src="img/site/ecommerce-cover.webp" alt="Página inicial do e-commerce Akmos" width="900" height="675" loading="lazy" /></span>
+          <span class="portfolio-info">
+            <span><strong>E-commerce Akmos</strong><small>Loja virtual completa</small></span>
+            <span class="card-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          </span>
+        </button>
+
+        <button class="portfolio-card reveal" type="button" data-project="franquias">
+          <span class="portfolio-media"><img src="img/site/franquias-cover.webp" alt="Dashboard do sistema de franquias Akmos" width="900" height="675" loading="lazy" /></span>
+          <span class="portfolio-info">
+            <span><strong>Franquias Akmos</strong><small>Gestão de franquias</small></span>
+            <span class="card-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          </span>
+        </button>
+
+        <button class="portfolio-card reveal" type="button" data-project="mmn">
+          <span class="portfolio-media"><img src="img/site/mmn-cover.webp" alt="Dashboard do backoffice MMN Akmos" width="900" height="675" loading="lazy" /></span>
+          <span class="portfolio-info">
+            <span><strong>MMN Akmos</strong><small>BackOffice de investidores</small></span>
+            <span class="card-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- PROJETOS -->
+    <section class="section" id="projetos">
+      <header class="section-head reveal">
+        <p class="eyebrow">O que já construí</p>
+        <h2>Projetos</h2>
+        <p>Soluções corporativas, produtos digitais e ferramentas internas desenvolvidas ao longo da carreira.</p>
+      </header>
+
+      <ul class="project-grid">
+        <li class="project-card reveal">
+          <span class="project-index" aria-hidden="true">01</span>
+          <h3>Web Crawler</h3>
+          <ul class="tag-list"><li>Python</li><li>MongoDB</li><li>Aurora</li></ul>
+          <p>Pesquisa em redes sociais sobre o que os clientes comentam da empresa, com análise de sentimento das opiniões para melhoria contínua de produtos e atendimento.</p>
+        </li>
+
+        <li class="project-card reveal">
+          <span class="project-index" aria-hidden="true">02</span>
+          <h3>Ak BI</h3>
+          <ul class="tag-list"><li>Python</li><li>PHP</li><li>Power BI</li><li>Aurora</li></ul>
+          <p>Geração de relatórios de BI com Power BI, utilizando técnicas estatísticas para projetar lucros e receitas da empresa.</p>
+        </li>
+
+        <li class="project-card reveal">
+          <span class="project-index" aria-hidden="true">03</span>
+          <h3>GED</h3>
+          <ul class="tag-list"><li>PHP</li><li>SQL Server</li></ul>
+          <p>Gerenciador Eletrônico de Documentos integrado ao ERP Sênior Sistemas, com controle da documentação do colaborador: arquivos admissionais, atestados, ponto/faltas e ocorrências, além de relatórios unificados ou individuais.</p>
+        </li>
+
+        <li class="project-card reveal">
+          <span class="project-index" aria-hidden="true">04</span>
+          <h3>MobEmp</h3>
+          <ul class="tag-list"><li>PHP</li><li>Oracle</li></ul>
+          <p>Sistema de mobilização de colaboradores terceirizados e quarteirizados, aplicado na construção da planta Fiat/Jeep em Goiânia e responsável pela gestão dos colaboradores no projeto.</p>
+        </li>
+
+        <li class="project-card reveal">
+          <span class="project-index" aria-hidden="true">05</span>
+          <h3>S-EPI</h3>
+          <ul class="tag-list"><li>PHP</li><li>SQL Server</li></ul>
+          <p>Controle de Equipamentos de Proteção Individual integrado ao ERP Sênior Sistemas, com validade e tempo mínimo/máximo de utilização e mensuração de trocas programadas.</p>
+        </li>
+
+        <li class="project-card reveal">
+          <span class="project-index" aria-hidden="true">06</span>
+          <h3>FX</h3>
+          <ul class="tag-list"><li>PHP</li><li>SQL Server</li></ul>
+          <p>Controle de exames de saúde ocupacional com painel de monitoramento de exames a vencer e envio de e-mails aos envolvidos, evitando passivos trabalhistas e bloqueios de atividade.</p>
+        </li>
+
+        <li class="project-card reveal">
+          <span class="project-index" aria-hidden="true">07</span>
+          <h3>Super Pay</h3>
+          <ul class="tag-list"><li>PHP</li><li>SOAP</li><li>REST</li></ul>
+          <p>Interface de pagamento via cartão de crédito (Rede e Cielo) e geração de boletos para o e-commerce.</p>
+        </li>
+
+        <li class="project-card reveal">
+          <span class="project-index" aria-hidden="true">08</span>
+          <h3>GDSS MOB</h3>
+          <ul class="tag-list"><li>PHP</li><li>Laravel</li><li>MySQL</li></ul>
+          <p>Controle de mobilização de terceiros com prazos de exames e treinamentos, liberando ou bloqueando o colaborador na portaria. Aplicado na Vale, na mina de Capão Xavier, em Nova Lima/MG.</p>
+        </li>
+
+        <li class="project-card reveal">
+          <span class="project-index" aria-hidden="true">09</span>
+          <h3>AK MMN</h3>
+          <ul class="tag-list"><li>PHP</li><li>Zend</li><li>Aurora</li></ul>
+          <p>BackOffice para investidores vinculados ao marketing de relacionamento.</p>
+        </li>
+
+        <li class="project-card reveal">
+          <span class="project-index" aria-hidden="true">10</span>
+          <h3>AK Franquias</h3>
+          <ul class="tag-list"><li>PHP</li><li>Zend</li><li>Aurora</li></ul>
+          <p>Sistema de gerenciamento de franquias, com autenticação, painel administrativo e controle operacional.</p>
+        </li>
+
+        <li class="project-card reveal">
+          <span class="project-index" aria-hidden="true">11</span>
+          <h3>Agharta</h3>
+          <ul class="tag-list"><li>PHP</li><li>Zend</li><li>DynamoDB</li><li>Aurora</li></ul>
+          <p>Gerenciador de processos automatizados para operações internas.</p>
+        </li>
+
+        <li class="project-card reveal">
+          <span class="project-index" aria-hidden="true">12</span>
+          <h3>impAKt APP</h3>
+          <ul class="tag-list"><li>PHP</li><li>Laravel</li><li>MySQL</li><li>Mobile</li></ul>
+          <p>Aplicativo para gerenciamento de Health Training.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- FERRAMENTAS -->
+    <section class="section" id="ferramentas">
+      <header class="section-head reveal">
+        <p class="eyebrow">Acesso rápido</p>
+        <h2>Ferramentas &amp; Links rápidos</h2>
+        <p>Utilitários e aplicações que fazem parte do meu dia a dia.</p>
+      </header>
+
+      <div class="tools-grid">
+        <article class="tool-card tool-zap reveal">
+          <div class="tool-icon tool-icon-green"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></div>
+          <h3>Mensagem rápida</h3>
+          <p>Digite o DDD + número e abra a conversa direto no WhatsApp.</p>
+          <form class="zap-form" id="zapForm" novalidate>
+            <label class="sr-only" for="zapPhone">DDD + número</label>
+            <input id="zapPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="11" placeholder="DDD + número" required />
+            <button class="btn btn-gold" type="submit" aria-label="Abrir conversa no WhatsApp"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+          </form>
+          <p class="form-msg" id="zapMsg" role="status" aria-live="polite"></p>
+        </article>
+
+        <article class="tool-card is-disabled reveal">
+          <div class="tool-icon tool-icon-img"><img src="img/controlcar/controlcar.png" alt="" loading="lazy" /></div>
+          <h3>Controlcar</h3>
+          <p>Sistema de gestão automotiva. O serviço externo está temporariamente indisponível.</p>
+          <span class="tool-link tool-unavailable"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Indisponível</span>
+        </article>
+
+        <a class="tool-card reveal" href="query_python/index.html">
+          <div class="tool-icon"><i class="fa-solid fa-code" aria-hidden="true"></i></div>
+          <h3>Query Python to JS</h3>
+          <p>Conversor de consultas entre Python e JavaScript.</p>
+          <span class="tool-link">Abrir <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+        </a>
+
+        <a class="tool-card reveal" href="elm/index.html">
+          <div class="tool-icon"><i class="fa-solid fa-cube" aria-hidden="true"></i></div>
+          <h3>Query ELM</h3>
+          <p>Consultas e experimentos com a linguagem Elm.</p>
+          <span class="tool-link">Abrir <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+        </a>
+
+        <a class="tool-card reveal" href="cftv/index.html">
+          <div class="tool-icon"><i class="fa-solid fa-video" aria-hidden="true"></i></div>
+          <h3>CFTV / RSTP DVR</h3>
+          <p>Acesso e configuração de câmeras e DVR.</p>
+          <span class="tool-link">Abrir <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+        </a>
+
+        <a class="tool-card reveal" href="mecanica/raven/index.html">
+          <div class="tool-icon"><i class="fa-solid fa-wrench" aria-hidden="true"></i></div>
+          <h3>Raven 2</h3>
+          <p>Injeção eletrônica: tabelas, blocos e montadoras.</p>
+          <span class="tool-link">Abrir <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+        </a>
+
+        <a class="tool-card reveal" href="mecanica/raven2/index.html">
+          <div class="tool-icon"><i class="fa-solid fa-list-check" aria-hidden="true"></i></div>
+          <h3>Lista Injeção</h3>
+          <p>Lista de injeção — versão nova.</p>
+          <span class="tool-link">Abrir <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- CERTIFICAÇÕES -->
+    <section class="section" id="certificacoes">
+      <header class="section-head reveal">
+        <p class="eyebrow">Atualização constante</p>
+        <h2>Certificações &amp; eventos</h2>
+        <p>Participações em conferências e eventos da comunidade de tecnologia.</p>
+      </header>
+
+      <div class="cert-grid">
+        <article class="cert-card reveal">
+          <div class="cert-top"><i class="fa-solid fa-certificate" aria-hidden="true"></i><span>2017</span></div>
+          <h3>PHP Conference Brasil</h3>
+          <p>São Paulo · Dezembro de 2017</p>
+        </article>
+
+        <article class="cert-card reveal">
+          <div class="cert-top"><i class="fa-solid fa-certificate" aria-hidden="true"></i><span>2017</span></div>
+          <h3>iMasters InterCon</h3>
+          <p>São Paulo · Março de 2017</p>
+        </article>
+
+        <article class="cert-card reveal">
+          <div class="cert-top"><i class="fa-solid fa-certificate" aria-hidden="true"></i><span>2017</span></div>
+          <h3>13ª Conferência Brasileira da Comunidade Python</h3>
+          <p>Minas Gerais · Outubro de 2017</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="section section-contact" id="contato">
+      <div class="contact-panel reveal">
+        <p class="eyebrow light">Contato</p>
+        <h2>Vamos construir algo juntos?</h2>
+        <p>Estou aberto a novos desafios em desenvolvimento, dados e consultoria. Fale comigo pelo WhatsApp ou acompanhe meu trabalho nas redes.</p>
+        <div class="contact-actions">
+          <a class="btn btn-gold" href="https://wa.me/?text=Ol%C3%A1%2C%20Gilberto%21%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Abrir WhatsApp</a>
+          <a class="btn btn-ghost-light" href="https://www.linkedin.com/in/gilberto-oliveira-97112119/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i> LinkedIn</a>
+        </div>
+        <div class="contact-socials">
+          <a href="https://github.com/pedebodes" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+          <a href="https://www.facebook.com/profile.php?id=100022175740440" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i> Facebook</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>© <span id="year">2026</span> Gilberto Oliveira. Desenvolvido com HTML, CSS e JavaScript.</p>
+    </footer>
+  </main>
+
+  <button class="to-top" id="toTop" type="button" aria-label="Voltar ao topo"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+
+  <dialog class="project-modal" id="projectModal" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Fechar detalhes"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      <div class="modal-gallery">
+        <div class="modal-stage">
+          <img id="modalImage" alt="" />
+          <button class="gallery-nav prev" id="galleryPrev" type="button" aria-label="Imagem anterior"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+          <button class="gallery-nav next" id="galleryNext" type="button" aria-label="Próxima imagem"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+          <span class="gallery-count" id="galleryCount"></span>
+        </div>
+        <div class="modal-thumbs" id="modalThumbs"></div>
+      </div>
+      <div class="modal-body">
+        <p class="eyebrow" id="modalKicker"></p>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+        <ul class="tag-list" id="modalTags"></ul>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/site.js" defer></script>
 </body>
 </html>
