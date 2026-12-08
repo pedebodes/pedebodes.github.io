@@ -501,6 +501,13 @@ body.menu-open .sidebar { transform: translateX(0); }
   color: var(--ink);
   line-height: 1.2;
 }
+.hero-stats strong span {
+  display: inline;
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+}
 .hero-stats span {
   display: block;
   margin-top: .3rem;
@@ -695,7 +702,7 @@ body.menu-open .sidebar { transform: translateX(0); }
 /* ---------- habilidades ---------- */
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
   gap: 1.2rem;
 }
 .skill-group {
@@ -751,6 +758,15 @@ body.menu-open .sidebar { transform: translateX(0); }
   box-shadow: var(--shadow-sm);
 }
 .workflow h3 { font-size: .95rem; }
+
+.skills-extra {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.2rem;
+  margin-top: 1.2rem;
+}
+.skills-extra .workflow { margin-top: 0; }
+
 .chips {
   display: flex;
   flex-wrap: wrap;

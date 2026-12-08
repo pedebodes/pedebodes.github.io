@@ -101,7 +101,7 @@
     const phrases = [
       "Analista de Sistemas",
       "Desenvolvedor Full Stack",
-      "Especialista em Dados",
+      "Backend & Dados",
       "Consultor de TI"
     ];
 
@@ -172,6 +172,13 @@
   /* ---------- year ---------- */
   const year = doc.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
+
+  /* ---------- anos de experiência (desde 2005) ---------- */
+  const EXPERIENCE_START = 2005;
+  const experienceYears = Math.max(0, new Date().getFullYear() - EXPERIENCE_START);
+  Array.from(doc.querySelectorAll("[data-exp-years]")).forEach(function (el) {
+    el.textContent = String(experienceYears);
+  });
 
   /* ---------- quick WhatsApp ---------- */
   const zapForm = doc.getElementById("zapForm");
