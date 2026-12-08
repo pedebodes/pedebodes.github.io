@@ -501,13 +501,6 @@ body.menu-open .sidebar { transform: translateX(0); }
   color: var(--ink);
   line-height: 1.2;
 }
-.hero-stats strong span {
-  display: inline;
-  margin: 0;
-  font-size: inherit;
-  line-height: inherit;
-  color: inherit;
-}
 .hero-stats span {
   display: block;
   margin-top: .3rem;
