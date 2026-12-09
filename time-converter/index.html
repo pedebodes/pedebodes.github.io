@@ -4,58 +4,120 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Conversor SP para UTC</title>
-    <link rel="stylesheet" href="../css/site.css">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        /* Estilos específicos para o conversor */
-        .converter-container { max-width: 600px; margin: 40px auto; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); }
-        .converter-container label { display: block; margin-top: 15px; font-weight: bold; }
-        .converter-container input, .converter-container button { width: 100%; padding: 10px; margin-top: 5px; box-sizing: border-box; }
-        .result { margin-top: 20px; padding: 15px; background: var(--surface-light); border-radius: var(--radius); font-weight: bold; text-align: center; }
+        /* Estilos customizados para o conversor (se necessário além do Tailwind) */
+        .ruler-container {
+            display: flex;
+            justify-content: space-between;
+            padding: 0 1rem;
+            position: relative;
+            margin-bottom: 1rem;
+        }
+        .ruler-line {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: #d1d5db; /* Gray-300 */
+            z-index: 0;
+        }
+        .time-marker {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            flex-grow: 1;
+            padding-top: 2rem; /* Alinha o texto abaixo da linha */
+        }
+        .time-marker::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 2px;
+            height: 10px;
+            background-color: #3b82f6; /* Blue-500 */
+        }
     </style>
 </head>
-<body>
-    <div class="converter-container">
-        <h1>Conversor SP (BRT) para UTC</h1>
-        <p>Insira apenas o horário em São Paulo (BRT) para ver o equivalente em UTC.</p>
+<body class="bg-gray-50 min-h-screen p-4">
+    <div class="max-w-4xl mx-auto bg-white shadow-xl rounded-lg p-8">
+        <h1 class="text-3xl font-bold text-gray-800 mb-2">Conversor SP (BRT) para UTC</h1>
+        <p class="text-gray-600 mb-6">Insira apenas o horário em São Paulo (BRT) para ver o equivalente em UTC, com uma visualização de linha do tempo.</p>
         
-        <label for="spTime">Horário em São Paulo:</label>
-        <input type="time" id="spTime">
+        <!-- Input e Botão -->
+        <div class="flex flex-col md:flex-row gap-4 items-end mb-8">
+            <div class="flex-grow w-full md:w-auto">
+                <label for="spTime" class="block text-sm font-medium text-gray-700 mb-1">Horário em São Paulo:</label>
+                <input type="time" id="spTime" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-150">
+            </div>
+            <button id="convertButton" class="w-full md:w-auto px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition duration-150 shadow-md">
+                Converter para UTC
+            </button>
+        </div>
         
-        <button id="convertButton">Converter para UTC</button>
-        
-        <div class="result" id="utcTime">Aguardando conversão...</div>
+        <!-- Visualização da Régua (Placeholder simples - o cálculo preciso depende da diferença fixa de 3h) -->
+        <div id="timeRuler" class="ruler-container hidden">
+            <div class="time-marker" id="spMarker">SP (BRT)</div>
+            <div class="time-marker" id="utcMarker">UTC</div>
+        </div>
+
+        <!-- Resultado -->
+        <div class="result mt-8 p-6 bg-blue-50 border border-blue-200 rounded-lg text-center transition-all duration-300" id="utcTime">
+            Aguardando conversão...
+        </div>
     </div>
     
     <script>
-        document.getElementById('convertButton').addEventListener('click', () => {
-            const spTimeInput = document.getElementById('spTime').value;
-            const utcTimeDiv = document.getElementById('utcTime');
+        const spTimeInput = document.getElementById('spTime');
+        const convertButton = document.getElementById('convertButton');
+        const utcTimeDiv = document.getElementById('utcTime');
+        const timeRuler = document.getElementById('timeRuler');
+        const spMarker = document.getElementById('spMarker');
+        const utcMarker = document.getElementById('utcMarker');
 
-            if (!spTimeInput) {
+        convertButton.addEventListener('click', () => {
+            const spTime = spTimeInput.value;
+
+            if (!spTime) {
                 utcTimeDiv.textContent = "Por favor, selecione uma hora em São Paulo.";
+                utcTimeDiv.className = "result mt-8 p-6 bg-red-50 border border-red-200 rounded-lg text-center";
+                timeRuler.classList.add('hidden');
                 return;
             }
 
-            // Obtém a data de hoje para garantir um contexto de data válido para a conversão.
+            // 1. Garantir a data de hoje para a conversão
             const today = new Date().toISOString().split('T')[0]; 
             // Combina hoje com a hora selecionada (HH:MM)
-            const dateTimeSP = `${today}T${spTimeInput}:00`; 
+            const dateTimeSP = `${today}T${spTime}:00`; 
             const dateSP = new Date(dateTimeSP);
 
             if (isNaN(dateSP.getTime())) {
                 utcTimeDiv.textContent = "Erro ao processar a hora. Verifique a seleção.";
+                utcTimeDiv.className = "result mt-8 p-6 bg-red-50 border border-red-200 rounded-lg text-center";
+                timeRuler.classList.add('hidden');
                 return;
             }
             
-            // Conversão para UTC: toISOString() retorna a string no fuso UTC.
+            // 2. Conversão para UTC
             const utcString = dateSP.toISOString();
-            
-            // Formatação amigável em UTC
             const utcDate = new Date(utcString);
+            
+            // Formatação amigável em UTC (Incluindo data, como é mais útil na visualização)
             const options = { timeZone: 'UTC', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' };
             const utcFormatted = utcDate.toLocaleDateString('en-US', options);
 
+            // 3. Exibir Resultado
             utcTimeDiv.textContent = `Horário UTC: ${utcFormatted}`;
+            utcTimeDiv.className = "result mt-8 p-6 bg-blue-50 border border-blue-200 rounded-lg text-center";
+
+            // 4. Atualizar e exibir régua (Simplificação: apenas mostra os rótulos, pois a diferença é fixa -3h)
+            timeRuler.classList.remove('hidden');
+            spMarker.textContent = `SP (BRT) - ${spTime}`;
+            utcMarker.textContent = `UTC - ${utcDate.toTimeString().substring(0, 5)}`; // HH:MM UTC
         });
     </script>
 </body>
