@@ -7,161 +7,137 @@
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        /* Estilos customizados para a régua de tempo */
-        .ruler-container {
-            display: flex;
-            position: relative;
-            margin-bottom: 2rem;
-            padding: 0 1rem;
+        /* Estilos customizados para a régua */
+        .ruler-scroll::-webkit-scrollbar {
+            height: 8px;
         }
-        .ruler-line {
-            position: absolute;
-            top: 50%;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background-color: #d1d5db; /* Gray-300 */
-            z-index: 0;
+        .ruler-scroll::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
         }
-        .time-marker {
-            position: relative;
-            z-index: 1;
-            text-align: center;
-            flex-grow: 1;
-            padding-top: 2rem; /* Alinha o texto abaixo da linha */
-            cursor: pointer;
-            transition: transform 0.2s;
+        .ruler-scroll::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 4px;
         }
-        .time-marker-dot {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background-color: #3b82f6; /* Blue-500 */
-            border: 3px solid white;
-            box-shadow: 0 0 0 1px #3b82f6;
-            transition: all 0.2s;
+        .ruler-scroll::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
         }
-        /* Estilo de foco no marcador ativo */
-        .time-marker.active .time-marker-dot {
-            transform: translate(-50%, -50%) scale(1.2);
-            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5);
+        .hour-block {
+            transition: background-color 0.2s, color 0.2s;
+        }
+        .hour-block.active {
+            background-color: #3b82f6; /* blue-500 */
+        }
+        .hour-block.active .utc-text {
+            color: #ffffff;
+        }
+        .hour-block.active .sp-text {
+            color: #bfdbfe; /* blue-200 */
         }
     </style>
 </head>
-<body class="bg-gray-100 min-h-screen p-4">
-    <div class="max-w-4xl mx-auto bg-white shadow-2xl rounded-xl p-8">
-        <h1 class="text-3xl font-extrabold text-gray-800 mb-2">Conversor SP (BRT) para UTC</h1>
-        <p class="text-gray-600 mb-8">Insira o horário em São Paulo (BRT) para ver o equivalente em UTC.</p>
-        
-        <!-- Input e Botão -->
-        <div class="flex flex-col md:flex-row gap-4 items-end mb-8">
-            <div class="flex-grow w-full md:w-auto">
-                <label for="spTime" class="block text-sm font-medium text-gray-700 mb-1">Horário em São Paulo:</label>
-                <input type="time" id="spTime" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-150 text-lg">
-            </div>
-            <button id="convertButton" class="w-full md:w-auto px-8 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition duration-150 shadow-md text-lg">
-                Converter para UTC
-            </button>
-        </div>
-        
-        <!-- Visualização da Régua -->
-        <div class="ruler-container" id="rulerContainer">
-            <div class="ruler-line"></div>
-            <!-- Marcadores serão inseridos aqui pelo JS -->
-            <div class="time-marker" id="spMarker">SP (BRT) - Aguardando...</div>
-            <div class="time-marker" id="utcMarker">UTC - Aguardando...</div>
+<body class="bg-gray-50 min-h-screen p-4 flex flex-col items-center">
+    <div class="w-full max-w-5xl bg-white shadow-xl rounded-2xl p-6 md:p-8 mt-8">
+        <h1 class="text-3xl font-bold text-gray-800 mb-2">Conversor SP (BRT) para UTC</h1>
+        <p class="text-gray-500 mb-6">Selecione a hora em <strong>UTC</strong> na régua abaixo ou digite o horário em <strong>São Paulo</strong>.</p>
+
+        <!-- Opção de Input (Horário de São Paulo) -->
+        <div class="mb-8 max-w-md">
+            <label for="spTime" class="block text-sm font-semibold text-gray-700 mb-2">Horário em São Paulo (BRT):</label>
+            <input type="time" id="spTime" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-lg transition-shadow">
         </div>
 
-        <!-- Resultado -->
-        <div class="result mt-8 p-6 bg-blue-50 border border-blue-200 rounded-lg text-center transition-all duration-300" id="utcTime">
-            Aguardando conversão...
+        <!-- Display do Resultado -->
+        <div class="mb-4 p-4 bg-blue-50 text-blue-800 rounded-lg text-center text-xl font-semibold" id="utcDisplay">
+            Selecione um horário
         </div>
+
+        <!-- Rótulos da Régua -->
+        <div class="flex px-1 mb-1 text-xs font-bold text-gray-400 tracking-wider">
+            <div class="flex-1">UTC</div>
+            <div class="flex-1 text-right">SÃO PAULO (BRT)</div>
+        </div>
+
+        <!-- Régua Interativa -->
+        <div class="ruler-scroll flex overflow-x-auto border border-gray-200 rounded-lg shadow-inner" id="ruler">
+            <!-- Blocos gerados via JavaScript -->
+        </div>
+        <div class="mt-2 text-xs text-gray-400 text-center">Clique em uma hora UTC para selecionar. Arraste para os lados para ver todas as horas.</div>
     </div>
-    
+
     <script>
         const spTimeInput = document.getElementById('spTime');
-        const convertButton = document.getElementById('convertButton');
-        const utcTimeDiv = document.getElementById('utcTime');
-        const spMarker = document.getElementById('spMarker');
-        const utcMarker = document.getElementById('utcMarker');
-        const rulerContainer = document.getElementById('rulerContainer');
+        const utcDisplay = document.getElementById('utcDisplay');
+        const rulerContainer = document.getElementById('ruler');
 
-        // Função principal de conversão e atualização
-        async function updateConversion() {
-            const spTime = spTimeInput.value;
+        const NUM_HOURS = 24;
+        const UTC_OFFSET = 3; // São Paulo é UTC-3
 
-            if (!spTime) {
-                utcTimeDiv.textContent = "Por favor, selecione uma hora em São Paulo.";
-                utcTimeDiv.className = "result mt-8 p-6 bg-red-50 border border-red-200 rounded-lg text-center";
-                spMarker.innerHTML = `<span class="time-marker-dot"></span> SP (BRT) - Aguardando...`;
-                utcMarker.innerHTML = `<span class="time-marker-dot"></span> UTC - Aguardando...`;
-                return;
-            }
-
-            // 1. Garantir a data de hoje para a conversão
-            const today = new Date().toISOString().split('T')[0]; 
-            // Combina hoje com a hora selecionada (HH:MM)
-            const dateTimeSP = `${today}T${spTime}:00`; 
-            const dateSP = new Date(dateTimeSP);
-
-            if (isNaN(dateSP.getTime())) {
-                utcTimeDiv.textContent = "Erro ao processar a hora. Verifique a seleção.";
-                utcTimeDiv.className = "result mt-8 p-6 bg-red-50 border border-red-200 rounded-lg text-center";
-                spMarker.innerHTML = `<span class="time-marker-dot"></span> SP (BRT) - Aguardando...`;
-                utcMarker.innerHTML = `<span class="time-marker-dot"></span> UTC - Aguardando...`;
-                return;
-            }
-
-            // 2. Usar API para conversão precisa de fuso horário (São Paulo é America/Sao_Paulo)
-            const timeZone = 'America/Sao_Paulo';
-            const apiUrl = `https://worldtimeapi.org/api/timezone/${timeZone}`;
-
-            try {
-                const response = await fetch(apiUrl);
-                if (!response.ok) throw new Error('Falha ao buscar dados do fuso horário.');
-                const data = await response.json();
-
-                // A API retorna a hora local em São Paulo (offset)
-                const spLocalTime = new Date(data.datetime);
+        // 1. Gerar os 24 blocos na régua
+        function generateRuler() {
+            rulerContainer.innerHTML = '';
+            for (let utcHour = 0; utcHour < NUM_HOURS; utcHour++) {
+                const spHour = (utcHour - UTC_OFFSET + NUM_HOURS) % NUM_HOURS;
                 
-                // Calculamos o horário UTC a partir do datetime da API
-                const utcDate = new Date(data.utc_datetime);
+                const block = document.createElement('div');
+                block.className = 'hour-block flex-none w-20 text-center py-3 border-r border-gray-200 cursor-pointer hover:bg-gray-50 flex flex-col items-center justify-center';
+                block.dataset.utcHour = utcHour;
+                block.dataset.spHour = spHour;
 
-                // Formatação amigável em UTC (Incluindo data, essencial para a régua)
-                const options = { timeZone: 'UTC', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' };
-                const utcFormatted = utcDate.toLocaleDateString('en-US', options);
+                block.innerHTML = `
+                    <div class="utc-text text-sm font-bold text-gray-700">${String(utcHour).padStart(2, '0')}:00</div>
+                    <div class="sp-text text-xs text-gray-500 mt-1">${String(spHour).padStart(2, '0')}:00</div>
+                `;
 
-                // 3. Exibir Resultado
-                utcTimeDiv.textContent = `Horário UTC: ${utcFormatted}`;
-                utcTimeDiv.className = "result mt-8 p-6 bg-blue-50 border border-blue-200 rounded-lg text-center";
-
-                // 4. Atualizar Marcadores na Régua (A régua visualiza os pontos correspondentes)
-                spMarker.innerHTML = `<span class="time-marker-dot"></span> ${spTime} (BRT)`;
-                utcMarker.innerHTML = `<span class="time-marker-dot"></span> ${utcDate.toTimeString().substring(0, 5)} (${utcDate.toLocaleDateString('pt-BR')})`;
-                
-                // Adiciona classe 'active' para visualização
-                spMarker.classList.add('active');
-                utcMarker.classList.add('active');
-
-            } catch (error) {
-                console.error("Erro na conversão:", error);
-                utcTimeDiv.textContent = "Erro na conversão. Verifique a conexão ou tente mais tarde.";
-                utcTimeDiv.className = "result mt-8 p-6 bg-red-50 border border-red-200 rounded-lg text-center";
-                spMarker.innerHTML = `<span class="time-marker-dot"></span> SP (BRT) - Erro`;
-                utcMarker.innerHTML = `<span class="time-marker-dot"></span> UTC - Erro`;
+                block.addEventListener('click', () => selectHour(utcHour));
+                rulerContainer.appendChild(block);
             }
         }
 
-        // Event Listener
-        convertButton.addEventListener('click', updateConversion);
-        spTimeInput.addEventListener('change', updateConversion);
-        
-        // Chamada inicial para garantir o estado padrão
-        updateConversion();
+        // 2. Selecionar uma hora UTC e atualizar a interface
+        function selectHour(utcHour) {
+            const spHour = (utcHour - UTC_OFFSET + NUM_HOURS) % NUM_HOURS;
+            
+            // Atualiza o input de SP
+            spTimeInput.value = `${String(spHour).padStart(2, '0')}:00`;
+            
+            // Atualiza o display de UTC
+            utcDisplay.textContent = `Horário UTC: ${String(utcHour).padStart(2, '0')}:00`;
+
+            // Atualiza o estado ativo dos blocos
+            const blocks = rulerContainer.querySelectorAll('.hour-block');
+            blocks.forEach(block => {
+                if (block.dataset.utcHour == utcHour) {
+                    block.classList.add('active');
+                } else {
+                    block.classList.remove('active');
+                }
+            });
+
+            // Rola a régua para centralizar o bloco selecionado
+            const activeBlock = rulerContainer.querySelector(`.hour-block[data-utc-hour="${utcHour}"]`);
+            if (activeBlock) {
+                activeBlock.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            }
+        }
+
+        // 3. Atualizar a régua quando o usuário digitar no input
+        spTimeInput.addEventListener('change', () => {
+            const timeVal = spTimeInput.value;
+            if (!timeVal) return;
+            
+            const [h, m] = timeVal.split(':').map(Number);
+            // Calcula a hora UTC correspondente (SP + 3)
+            const utcHour = (h + UTC_OFFSET) % NUM_HOURS;
+            selectHour(utcHour);
+        });
+
+        // 4. Inicialização: gera a régua e seleciona a hora atual
+        generateRuler();
+        const now = new Date();
+        const currentSpHour = now.getHours();
+        const currentUtcHour = (currentSpHour + UTC_OFFSET) % NUM_HOURS;
+        selectHour(currentUtcHour);
     </script>
 </body>
 </html>
