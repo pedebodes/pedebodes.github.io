@@ -16,10 +16,10 @@
 <body>
     <div class="converter-container">
         <h1>Conversor SP (BRT) para UTC</h1>
-        <p>Insira um horário em São Paulo (BRT) para ver o equivalente em UTC.</p>
+        <p>Insira apenas o horário em São Paulo (BRT) para ver o equivalente em UTC.</p>
         
         <label for="spTime">Horário em São Paulo:</label>
-        <input type="datetime-local" id="spTime">
+        <input type="time" id="spTime">
         
         <button id="convertButton">Converter para UTC</button>
         
@@ -32,22 +32,25 @@
             const utcTimeDiv = document.getElementById('utcTime');
 
             if (!spTimeInput) {
-                utcTimeDiv.textContent = "Por favor, selecione uma data e hora em São Paulo.";
+                utcTimeDiv.textContent = "Por favor, selecione uma hora em São Paulo.";
                 return;
             }
 
-            // No Brasil, o horário padrão (BRT) é UTC-3. 
-            // Em horário de verão (se aplicado), seria UTC-2. 
-            // Usaremos Date.parse com o fuso horário do navegador e ajustaremos para UTC.
-            // Para maior precisão em produção, um backend é recomendado.
-            const dateSP = new Date(spTimeInput);
+            // Obtém a data de hoje para garantir um contexto de data válido para a conversão.
+            const today = new Date().toISOString().split('T')[0]; 
+            // Combina hoje com a hora selecionada (HH:MM)
+            const dateTimeSP = `${today}T${spTimeInput}:00`; 
+            const dateSP = new Date(dateTimeSP);
+
+            if (isNaN(dateSP.getTime())) {
+                utcTimeDiv.textContent = "Erro ao processar a hora. Verifique a seleção.";
+                return;
+            }
             
-            // Ajuste de fuso horário: SP é UTC-3h.
-            // Para converter uma data local (SP) para UTC, é suficiente usar toISOString()
-            // que retorna a string no fuso UTC.
+            // Conversão para UTC: toISOString() retorna a string no fuso UTC.
             const utcString = dateSP.toISOString();
             
-            // Formatação amigável
+            // Formatação amigável em UTC
             const utcDate = new Date(utcString);
             const options = { timeZone: 'UTC', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' };
             const utcFormatted = utcDate.toLocaleDateString('en-US', options);
